@@ -18,10 +18,15 @@ const AddJobPage = () => {
         });
     };
 
-    const handleSubmit = async(e) => {
-        e.preventDefault();
-        await createJob(formData);
-        navigate('/');
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      try {
+          await createJob(formData);
+          navigate('/'); // Only redirect if successful
+      } catch (error) {
+          console.error("Failed to create job:", error);
+          alert("Error adding job. Please check the console for details.");
+      }
     };
 
     return (
