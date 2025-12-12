@@ -50,7 +50,7 @@ If you want to run this project locally on your machine, follow these steps:
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/YOUR_USERNAME/job-tracker.git](https://github.com/YOUR_USERNAME/job-tracker.git)
+git clone https://github.com/Kirit-Jain/job-tracker.git
 cd job-tracker
 ```
 
