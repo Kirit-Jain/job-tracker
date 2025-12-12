@@ -1,7 +1,10 @@
-import axios from 'axios'
+import axios from 'axios';
+
+// 1. DYNAMIC URL SELECTION
+const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const API = axios.create({
-    baseURL: "http://localhost:5000/api",
+  baseURL: BACKEND_URL,
 });
 
 export const fetchJobs = () => API.get('/jobs');
