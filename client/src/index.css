@@ -1,3 +1,69 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================================
+   1. GLOBAL MOBILE & PHYSICS FIXES
+   ========================================= */
+
+body {
+  /* CRITICAL: Prevents the page from reloading/bouncing 
+     when you drag a card down on mobile */
+  overscroll-behavior-y: none;
+  
+  /* Makes fonts look sharper on Mac/iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Sets the default background */
+  background-color: #f3f4f6; /* gray-100 */
+}
+
+/* Removes the ugly blue "tap highlight" box on mobile buttons */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   2. CUSTOM SCROLLBAR STYLING
+   Used in Dashboard.jsx as "custom-scrollbar"
+   ========================================= */
+
+/* The container of the scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;   /* Width for vertical scrollbars */
+  height: 6px;  /* Height for horizontal scrollbars */
+}
+
+/* The background of the scrollbar (invisible) */
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* The moving part of the scrollbar (The Thumb) */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* slate-300 - subtle gray */
+  border-radius: 10px;       /* Round edges */
+}
+
+/* Darker gray when you hover over it */
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8; /* slate-400 */
+}
+
+
+/* =========================================
+   3. UTILITY: HIDE SCROLLBAR
+   (Optional: Add className="no-scrollbar" to any div 
+   if you want it to scroll but NOT show a bar)
+   ========================================= */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
